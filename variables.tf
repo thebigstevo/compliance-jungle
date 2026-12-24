@@ -73,3 +73,15 @@ variable "resource_tag_value" {
   default     = "openemr"
   description = "Tag value to filter resources for Config evaluation (case-insensitive contains)"
 }
+
+
+variable "alert_topic_name" {
+  type        = string
+  default     = "compliance-jungle-config-alerts"
+  description = "SNS topic name for Config non-compliance alerts"
+}
+
+variable "alert_email" {
+  type        = string
+  description = "Email address subscribed to Config non-compliance alerts (no default; set in the Terraform Cloud workspace)"
+}
