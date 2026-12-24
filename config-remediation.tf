@@ -60,3 +60,74 @@ resource "aws_config_remediation_configuration" "ebs_encryption_by_default" {
     static_value = aws_iam_role.remediation_role.arn
   }
 }
+
+# Remediation 2: set the IAM account password policy
+# Account-wide setting. It applies to every IAM user in the account.
+# HardExpiry stays false so an expired user can still reset their own password.
+resource "aws_iam_role_policy" "remediation_password_policy" {
+  name = "iam-password-policy"
+  role = aws_iam_role.remediation_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "iam:UpdateAccountPasswordPolicy",
+          "iam:GetAccountPasswordPolicy"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
+}
+
+resource "aws_config_remediation_configuration" "iam_password_policy" {
+  config_rule_name = aws_config_config_rule.iam_password_policy.name
+  target_type      = "SSM_DOCUMENT"
+  target_id        = "AWSConfigRemediation-SetIAMPasswordPolicy"
+
+  automatic = false
+
+  parameter {
+    name         = "AutomationAssumeRole"
+    static_value = aws_iam_role.remediation_role.arn
+  }
+  parameter {
+    name         = "MinimumPasswordLength"
+    static_value = tostring(local.password_policy.minimum_length)
+  }
+  parameter {
+    name         = "RequireUppercaseCharacters"
+    static_value = tostring(local.password_policy.require_uppercase)
+  }
+  parameter {
+    name         = "RequireLowercaseCharacters"
+    static_value = tostring(local.password_policy.require_lowercase)
+  }
+  parameter {
+    name         = "RequireNumbers"
+    static_value = tostring(local.password_policy.require_numbers)
+  }
+  parameter {
+    name         = "RequireSymbols"
+    static_value = tostring(local.password_policy.require_symbols)
+  }
+  parameter {
+    name         = "PasswordReusePrevention"
+    static_value = tostring(local.password_policy.reuse_prevention)
+  }
+  parameter {
+    name         = "MaxPasswordAge"
+    static_value = tostring(local.password_policy.max_age_days)
+  }
+  parameter {
+    name         = "AllowUsersToChangePassword"
+    static_value = tostring(local.password_policy.users_can_change)
+  }
+  parameter {
+    name         = "HardExpiry"
+    static_value = tostring(local.password_policy.hard_expiry)
+  }
+}
