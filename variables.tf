@@ -6,8 +6,8 @@ variable "region" {
 
 variable "environment" {
   type        = string
-  default     = "production"
-  description = "Environment name (e.g., production, staging, development)"
+  default     = "prod"
+  description = "Environment tag value (must be one of allowed_environment_values: prod, staging, dev)"
 }
 
 variable "config_bucket_name" {
@@ -99,8 +99,8 @@ variable "alert_email" {
 
 variable "allowed_environment_values" {
   type        = list(string)
-  default     = ["production", "staging", "development"]
-  description = "Allowed values for the Environment tag in the required-tags rule"
+  default     = ["prod", "staging", "dev"]
+  description = "Allowed values for the Environment tag in the required-tags rule (matches the existing prod/staging/dev convention in this account)"
 }
 
 variable "required_tags_resource_types" {
