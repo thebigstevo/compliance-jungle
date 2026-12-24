@@ -84,4 +84,9 @@ variable "alert_topic_name" {
 variable "alert_email" {
   type        = string
   description = "Email address subscribed to Config non-compliance alerts (no default; set in the Terraform Cloud workspace)"
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", var.alert_email))
+    error_message = "alert_email must be a plain email address (for example, name@example.com) with no spaces or quotation marks."
+  }
 }
