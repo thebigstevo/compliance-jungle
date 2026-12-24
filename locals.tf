@@ -6,6 +6,7 @@ locals {
     Project     = "OpenEMR-Compliance"
     ManagedBy   = "Terraform"
     Environment = var.environment
+    Owner       = var.owner
   }
 
   # AWS managed rule owner

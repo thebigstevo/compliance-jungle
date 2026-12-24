@@ -116,3 +116,9 @@ variable "required_tags_resource_types" {
   ]
   description = "Resource types evaluated by the required-tags rule"
 }
+
+variable "owner" {
+  type        = string
+  default     = "theinfoseclab"
+  description = "Value of the Owner tag applied to resources created by this configuration"
+}
