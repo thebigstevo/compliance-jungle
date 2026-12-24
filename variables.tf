@@ -75,6 +75,12 @@ variable "resource_tag_value" {
 }
 
 
+variable "remediation_role_name" {
+  type        = string
+  default     = "ConfigRemediationRole"
+  description = "IAM role name used by SSM Automation for Config remediations"
+}
+
 variable "alert_topic_name" {
   type        = string
   default     = "compliance-jungle-config-alerts"
