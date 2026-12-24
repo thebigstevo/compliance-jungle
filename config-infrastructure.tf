@@ -4,6 +4,7 @@
 # AWS S3 bucket for Config delivery
 resource "aws_s3_bucket" "config_bucket" {
   bucket = var.config_bucket_name
+  tags   = local.common_tags
 }
 
 resource "aws_s3_bucket_versioning" "config_bucket_versioning" {
@@ -35,6 +36,7 @@ resource "aws_s3_bucket_public_access_block" "config_bucket_public_access_block"
 
 resource "aws_iam_role" "config_role" {
   name = var.config_role_name
+  tags = local.common_tags
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
