@@ -91,3 +91,23 @@ variable "alert_email" {
   type        = string
   description = "Email address subscribed to Config non-compliance alerts (no default; set in the Terraform Cloud workspace)"
 }
+
+variable "allowed_environment_values" {
+  type        = list(string)
+  default     = ["production", "staging", "development"]
+  description = "Allowed values for the Environment tag in the required-tags rule"
+}
+
+variable "required_tags_resource_types" {
+  type = list(string)
+  default = [
+    "AWS::EC2::Instance",
+    "AWS::EC2::Volume",
+    "AWS::EC2::VPC",
+    "AWS::EC2::SecurityGroup",
+    "AWS::S3::Bucket",
+    "AWS::RDS::DBInstance",
+    "AWS::DynamoDB::Table",
+  ]
+  description = "Resource types evaluated by the required-tags rule"
+}
